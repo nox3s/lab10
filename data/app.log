@@ -1,0 +1,7 @@
+2026-10-15 14:23:01 [ERROR] 192.168.1.5 - Database connection failed
+2026-10-15 14:24:15 [INFO] 10.0.0.12 - User login successful
+2026-10-15 14:25:30 [ERROR] 192.168.1.5 - Timeout
+2026-10-15 14:26:10 [WARNING] 10.0.0.12 - Low disk space
+broken log line
+2026-10-15 14:27:00 [INFO] 10.0.0.8 - Service started
+2026-10-15 14:28:00 [ERROR] 10.0.0.8 - Connection lost
