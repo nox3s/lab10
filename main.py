@@ -13,6 +13,7 @@ from independent_3 import average_grades
 from independent_4 import save_errors
 from independent_5 import count_levels
 from independent_6 import run as todo
+from independent_7 import run as safe_read
 
 BASE = Path(__file__).parent
 DATA = BASE / "data"
@@ -36,6 +37,7 @@ TASKS = {
     "9": ("СР 5. Анализ уровней логов",
           partial(count_levels, DATA / "app.log", OUTPUT / "sr5" / "report.txt")),
     "10": ("СР 6. Менеджер задач", todo),
+    "11": ("СР 7. Безопасное чтение файла", safe_read),
 }
 
 
