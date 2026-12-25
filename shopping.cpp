@@ -23,8 +23,7 @@ std::string trim(const std::string& value) {
 long long toKopecks(const std::string& price) {
     auto dot = price.find('.');
     long long rubles = std::stoll(price.substr(0, dot));
-    std::string fraction = dot == std::string::npos
-                               ? "" : price.substr(dot + 1);
+    std::string fraction = dot == std::string::npos ? "" : price.substr(dot + 1);
     while (fraction.size() < 2) {
         fraction += '0';
     }
@@ -33,7 +32,7 @@ long long toKopecks(const std::string& price) {
 
 void printPrice(long long kopecks) {
     std::cout << kopecks / 100 << '.'
-              << std::setw(2) << std::setfill('0') << kopecks % 100
+              << std::setw(2) << std::setfill('0') << kopecks % 100 //из 105 копеек получим вывод 1,05 р
               << std::setfill(' ') << " руб.\n";
 }
 
@@ -50,12 +49,12 @@ int main(int argc, char* argv[]) {
 
     std::regex pricePattern(R"([0-9]{1,9}(\.[0-9]{1,2})?)");
     std::string line;
-    int number = 0;
+    int number = 0; //счетчик строк
     long long total = 0;
-    std::vector<std::pair<std::string, long long>> expensive;
+    std::vector<std::pair<std::string, long long>> expensive; //для хранения покупок дороже 1000р
 
     while (std::getline(file, line)) {
-        ++number;
+        ++number; 
         auto separator = line.find(';');
         if (separator == std::string::npos ||
             line.find(';', separator + 1) != std::string::npos) {

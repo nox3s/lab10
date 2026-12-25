@@ -11,6 +11,7 @@ from independent_1 import run as notes
 from independent_2 import run as random_numbers
 from independent_3 import average_grades
 from independent_4 import save_errors
+from independent_5 import count_levels
 
 BASE = Path(__file__).parent
 DATA = BASE / "data"
@@ -31,6 +32,8 @@ TASKS = {
           partial(average_grades, DATA / "grades.csv")),
     "8": ("СР 4. Сохранение ERROR",
           partial(save_errors, DATA / "app.log", OUTPUT / "errors.log")),
+    "9": ("СР 5. Анализ уровней логов",
+          partial(count_levels, DATA / "app.log", OUTPUT / "sr5" / "report.txt")),
 }
 
 
